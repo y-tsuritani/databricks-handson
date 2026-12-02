@@ -2,15 +2,36 @@
 -- MAGIC %md
 -- MAGIC # 03 テーブルとカラムにコメントをつける
 -- MAGIC
--- MAGIC OntoBricks はコメントを手がかりにクラスや関係を提案する。
--- MAGIC 他のテーブルを指すカラム（customerID など）には、参照先をコメントに書いている。
--- MAGIC 外部キー制約は宣言していないので、関係の手がかりはカラム名とこのコメントだけになる。
+-- MAGIC **全体の中での位置**：手順 4 / 4（README の「全体の流れ」を参照）
 -- MAGIC
--- MAGIC カラム名は 02 の「確認 3」の結果と照らしてから実行する。存在しないカラムを指定するとエラーになる。
+-- MAGIC | 手順 | 内容 | 場所 |
+-- MAGIC |---|---|---|
+-- MAGIC | 1 | カタログ `ontobricks_lab` を作る | 画面（README） |
+-- MAGIC | 2 | スキーマと Volume を作る | 01_create_catalog |
+-- MAGIC | 3 | `samples.bakehouse` をコピーする | 02_copy_bakehouse |
+-- MAGIC | **4** | **テーブルとカラムにコメントをつける** | **このノートブック** |
+-- MAGIC
+-- MAGIC **前提**：手順 3 でテーブルをコピーし、3-4 のカラム一覧とこのノートブックのカラム名が合っていること。存在しないカラムを指定するとエラーになる。
+-- MAGIC
+-- MAGIC **目的**：OntoBricks は、テーブルとカラムのコメントを手がかりに、クラス・関係・属性を提案する。コメントがないと、名前だけから推測することになる。
+-- MAGIC
+-- MAGIC **やること**：6 テーブルそれぞれに、テーブルのコメントと全カラムのコメントをつける。書き方は次のとおり。
+-- MAGIC
+-- MAGIC - テーブル：何を表すか、1 行が何に当たるか
+-- MAGIC - 他のテーブルを指すカラム（`customerID` など）：参照先を `References <テーブル>.<カラム>` と書く。外部キー制約は宣言していないので、関係の手がかりはカラム名とこのコメントだけになる
+-- MAGIC - 加工用のテーブル（`media_gold_reviews_chunked`）：業務上のもの（business entity）ではないと書く。OntoBricks がクラス候補から外すかを見るため
+-- MAGIC
+-- MAGIC テーブル名とカラム名が英語なので、コメントも英語にしている。
 
 -- COMMAND ----------
 
--- sales_customers ---------------------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-1 sales_customers（顧客）
+-- MAGIC
+-- MAGIC 1 行が顧客 1 人。他のテーブルを指すカラムはない。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.sales_customers IS
   'Customers who buy products at bakery franchises. One row per customer.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_customers.customerID IS 'Unique identifier of the customer.';
@@ -28,7 +49,13 @@ COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_customers.gender IS 'Gender of 
 
 -- COMMAND ----------
 
--- sales_franchises --------------------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-2 sales_franchises（店舗）
+-- MAGIC
+-- MAGIC 1 行が店舗 1 つ。`supplierID` が仕入れ先（sales_suppliers）を指す。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.sales_franchises IS
   'Bakery franchise stores. One row per store.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_franchises.franchiseID IS 'Unique identifier of the franchise store.';
@@ -44,7 +71,13 @@ COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_franchises.supplierID IS 'Suppl
 
 -- COMMAND ----------
 
--- sales_suppliers ---------------------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-3 sales_suppliers（仕入れ先）
+-- MAGIC
+-- MAGIC 1 行が仕入れ先 1 社。他のテーブルを指すカラムはない（店舗の側から指される）。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.sales_suppliers IS
   'Suppliers that deliver ingredients to franchise stores. One row per supplier.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_suppliers.supplierID IS 'Unique identifier of the supplier.';
@@ -60,7 +93,14 @@ COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_suppliers.approved IS 'Whether 
 
 -- COMMAND ----------
 
--- sales_transactions ------------------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-4 sales_transactions（取引）
+-- MAGIC
+-- MAGIC 1 行が、顧客が店舗で 1 つの商品を買った取引 1 件。`customerID` が顧客を、`franchiseID` が店舗を指す。
+-- MAGIC 顧客と店舗をつなぐテーブルなので、オントロジーでは「取引」というクラスになるか、「顧客が店舗で買った」という関係になるかが分かれどころ。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.sales_transactions IS
   'Purchases made by customers at franchise stores. One row per purchase of one product.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_transactions.transactionID IS 'Unique identifier of the transaction.';
@@ -76,7 +116,13 @@ COMMENT ON COLUMN ontobricks_lab.bakehouse.sales_transactions.cardNumber IS 'Car
 
 -- COMMAND ----------
 
--- media_customer_reviews --------------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-5 media_customer_reviews（レビュー）
+-- MAGIC
+-- MAGIC 1 行がレビュー 1 件。`franchiseID` がレビュー対象の店舗を指す。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.media_customer_reviews IS
   'Customer reviews of franchise stores collected from media. One row per review.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.media_customer_reviews.review IS 'Review text.';
@@ -86,7 +132,13 @@ COMMENT ON COLUMN ontobricks_lab.bakehouse.media_customer_reviews.new_id IS 'Uni
 
 -- COMMAND ----------
 
--- media_gold_reviews_chunked ----------------------------------------------
+-- MAGIC %md
+-- MAGIC ## 4-6 media_gold_reviews_chunked（検索用に分割したレビュー）
+-- MAGIC
+-- MAGIC レビュー本文を検索用に分割した加工用のテーブル。業務上のものではないことをコメントに書き、OntoBricks がクラス候補から外すかを見る。
+
+-- COMMAND ----------
+
 COMMENT ON TABLE ontobricks_lab.bakehouse.media_gold_reviews_chunked IS
   'Review text split into chunks for search. Derived from media_customer_reviews for processing, not a business entity.';
 COMMENT ON COLUMN ontobricks_lab.bakehouse.media_gold_reviews_chunked.franchiseID IS 'Store being reviewed. References sales_franchises.franchiseID.';

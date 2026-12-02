@@ -14,16 +14,47 @@
 | Databricks App | `ontobricks-lab` |
 | SQL Warehouse | 既存のサーバーレス Warehouse |
 
-## 手順
+## 全体の流れ
 
-1. カタログを作る（画面で操作する。下の節）
-2. [01_create_catalog](./notebooks/01_create_catalog.sql)：スキーマ・Volume を作る
-3. [02_copy_bakehouse](./notebooks/02_copy_bakehouse.sql)：`samples.bakehouse` を自分のカタログにコピーする（samples は読み取り専用で、コメントをつけられないため）
-4. [03_add_comments](./notebooks/03_add_comments.sql)：テーブルとカラムにコメントをつける
+このリポジトリで扱うのは「A. データの準備」です。B と C は OntoBricks の画面で操作します。
 
-`notebooks/` のファイルは Databricks のノートブック形式（ソース形式の SQL）です。このリポジトリをワークスペースの Git フォルダとして取り込むと、ノートブックとして開けます。サーバーレスか SQL Warehouse につないで実行します。
+```mermaid
+flowchart TD
+  subgraph A["A. データの準備（このリポジトリ）"]
+    A1["1. カタログを作る<br/>画面"]
+    A2["2. スキーマと Volume を作る<br/>01_create_catalog"]
+    A3["3. samples.bakehouse をコピーする<br/>02_copy_bakehouse"]
+    A4["4. コメントをつける<br/>03_add_comments"]
+    A1 --> A2 --> A3 --> A4
+  end
 
-そのあと OntoBricks を自分のワークスペースにデプロイします。手順は [OntoBricks の README](https://github.com/databrickslabs/ontobricks) を参照してください。
+  subgraph B["B. OntoBricks のデプロイ"]
+    B1["Databricks App としてデプロイ<br/>（Lakebase・Volume・LLM を設定）"]
+  end
+
+  subgraph C["C. OntoBricks で触る（画面）"]
+    C1["メタデータの取り込み"]
+    C2["オントロジーの生成（Wizard）"]
+    C3["マッピング（Auto-Map）"]
+    C4["ナレッジグラフのビルド"]
+    C5["推論（Reason）"]
+    C6["探索（Explorer）"]
+    C1 --> C2 --> C3 --> C4 --> C5 --> C6
+  end
+
+  A4 --> B1 --> C1
+```
+
+| 段階 | 手順 | 目的 | 場所 |
+|---|---|---|---|
+| A | 1. カタログを作る | ハンズオン用の入れ物を作り、このワークスペースだけに紐づける | 画面（下の「カタログを作る」） |
+| A | 2. スキーマと Volume を作る | データの置き場所と、OntoBricks の保存場所を分けて用意する | [01_create_catalog](./notebooks/01_create_catalog.sql) |
+| A | 3. bakehouse をコピーする | コメントをつけられるように、読み取り専用の samples を自分のカタログに写す | [02_copy_bakehouse](./notebooks/02_copy_bakehouse.sql) |
+| A | 4. コメントをつける | OntoBricks がクラスや関係を提案するときの手がかりを与える | [03_add_comments](./notebooks/03_add_comments.sql) |
+| B | デプロイ | OntoBricks を自分のワークスペースで動かす | [OntoBricks の README](https://github.com/databrickslabs/ontobricks) |
+| C | 取り込み〜探索 | テーブルからオントロジーとナレッジグラフを作り、たどってみる | OntoBricks の画面 |
+
+`notebooks/` のファイルは Databricks のノートブック形式（ソース形式の SQL）です。このリポジトリをワークスペースの Git フォルダとして取り込むと、ノートブックとして開けます。サーバーレスか SQL Warehouse につないで、番号順に実行します。各ノートブックは、セルごとに「目的 → やること → SQL」の順で書いています。
 
 ## カタログを作る
 
