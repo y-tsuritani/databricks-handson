@@ -1,0 +1,11 @@
+# ワークスペース固有の値や認証情報はコミットしない
+.env
+.env.*
+!.env.example
+*.local.*
+.databrickscfg
+
+# OS / エディタ
+.DS_Store
+.vscode/
+.idea/
