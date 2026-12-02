@@ -2,8 +2,10 @@
 -- MAGIC %md
 -- MAGIC # 01 カタログ・スキーマ・Volume を作る
 -- MAGIC
--- MAGIC ワークスペースにデフォルトストレージがない場合は、`CREATE CATALOG` に
--- MAGIC `MANAGED LOCATION 's3://...'` を指定する必要がある。
+-- MAGIC アカウントで Default Storage が有効で、メタストアに保存先（storage root）がない場合、
+-- MAGIC 下の `CREATE CATALOG` は `UC_METASTORE_STORAGE_ROOT_URL_NOT_FOUND_WITH_DEFAULT_STORAGE` で失敗する。
+-- MAGIC そのときは、カタログだけ Catalog Explorer の「Create catalog」から Default Storage を選んで作り、
+-- MAGIC このノートブックを上から実行し直す（`IF NOT EXISTS` なので、カタログの作成は飛ばされる）。
 -- MAGIC
 -- MAGIC 作成後、カタログをこのワークスペースだけに紐づける（README の「カタログをワークスペースに紐づける」）。
 
