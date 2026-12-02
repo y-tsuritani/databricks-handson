@@ -16,34 +16,17 @@
 
 ## 全体の流れ
 
-このリポジトリで扱うのは「A. データの準備」です。B と C は OntoBricks の画面で操作します。
+ハンズオンは A → B → C の 3 段階です。このリポジトリで扱うのは「A. データの準備」で、B と C は OntoBricks 側で操作します。
 
 ```mermaid
-flowchart TD
-  subgraph A["A. データの準備（このリポジトリ）"]
-    A1["1. カタログを作る<br/>画面"]
-    A2["2. スキーマと Volume を作る<br/>01_create_catalog"]
-    A3["3. samples.bakehouse をコピーする<br/>02_copy_bakehouse"]
-    A4["4. コメントをつける<br/>03_add_comments"]
-    A1 --> A2 --> A3 --> A4
-  end
-
-  subgraph B["B. OntoBricks のデプロイ"]
-    B1["Databricks App としてデプロイ<br/>（Lakebase・Volume・LLM を設定）"]
-  end
-
-  subgraph C["C. OntoBricks で触る（画面）"]
-    C1["メタデータの取り込み"]
-    C2["オントロジーの生成（Wizard）"]
-    C3["マッピング（Auto-Map）"]
-    C4["ナレッジグラフのビルド"]
-    C5["推論（Reason）"]
-    C6["探索（Explorer）"]
-    C1 --> C2 --> C3 --> C4 --> C5 --> C6
-  end
-
-  A4 --> B1 --> C1
+flowchart LR
+  A["<b>A. データの準備</b><br/>このリポジトリ<br/>手順 1〜4"]
+  B["<b>B. デプロイ</b><br/>OntoBricks を<br/>App として動かす"]
+  C["<b>C. 触る</b><br/>OntoBricks の画面<br/>生成 → マッピング → 探索"]
+  A --> B --> C
 ```
+
+図が表示されない環境（Databricks のファイル画面など）では、下の表で同じ流れを確認できます。
 
 | 段階 | 手順 | 目的 | 場所 |
 |---|---|---|---|
