@@ -31,7 +31,7 @@ flowchart LR
 | 段階 | 手順 | 目的 | 場所 |
 |---|---|---|---|
 | A | 1. カタログを作る | ハンズオン用の入れ物を作り、このワークスペースだけに紐づける | 画面（下の「カタログを作る」） |
-| A | 2. スキーマと Volume を作る | データの置き場所と、OntoBricks の保存場所を分けて用意する | [01_create_catalog](./notebooks/01_create_catalog.sql) |
+| A | 2. カタログの設定、スキーマと Volume | 自動クラスタリングを止め、データの置き場所と OntoBricks の保存場所を分けて用意する | [01_create_catalog](./notebooks/01_create_catalog.sql) |
 | A | 3. bakehouse をコピーする | コメントをつけられるように、読み取り専用の samples を自分のカタログに写す | [02_copy_bakehouse](./notebooks/02_copy_bakehouse.sql) |
 | A | 4. コメントをつける | OntoBricks がクラスや関係を提案するときの手がかりを与える | [03_add_comments](./notebooks/03_add_comments.sql) |
 | B | 5. OntoBricks を取得する | 記事と同じバージョン・同じ設定で動かす | [scripts/prepare_ontobricks.sh](./scripts/prepare_ontobricks.sh)（下の「OntoBricks をデプロイする」） |
