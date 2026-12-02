@@ -61,14 +61,15 @@ You can use the UI to create a new catalog using Default Storage, or please prov
 
 1. 左のメニューの「Catalog」を開き、右上の「Create」から「Create a catalog」を選ぶ
 2. 「Create a new catalog」で次のように入力し、「Create」を押す
-   | 項目 | 値 |
-    |---|---|
-    | Catalog name | `ontobricks_lab` |
-    | Type | Standard |
-    | Storage location（左） | 自分の External location（例：`private_sandbox`） |
-    | Storage location（右、sub/path） | `ontobricks_lab` |
 
-    別の用途の External location は選ばない。ハンズオンのデータが混ざるため。
+   | 項目 | 値 |
+   |---|---|
+   | Catalog name | `ontobricks_lab` |
+   | Type | Standard |
+   | Storage location（左） | 自分の External location（例：`private_sandbox`） |
+   | Storage location（右、sub/path） | `ontobricks_lab` |
+
+   別の用途の External location は選ばない。ハンズオンのデータが混ざるため。
 
 ### アクセスの設定（Configure catalog）
 
@@ -121,6 +122,8 @@ OntoBricks は [v0.9.4](https://github.com/databrickslabs/ontobricks/tree/v0.9.4
 **目的**：記事と同じバージョンの OntoBricks を、このハンズオン用の設定で用意する。
 
 **やること**：[scripts/prepare_ontobricks.sh](./scripts/prepare_ontobricks.sh) が、v0.9.4 を clone し、`scripts/deploy.config.sh` の 9 つの変数を書き換えて差分を表示する。書き換える値は「使うもの」の表と対応していて、個人ごとに変わるのはプロファイル名だけ。
+
+環境変数や `.env` で渡さずにファイルを書き換えるのは、`make deploy` が最初に `REGISTRY_SCHEMA`・`LAKEBASE_*`・`WAREHOUSE_ID` などの環境変数を消してから、`deploy.config.sh` の値だけを使うため。`.env.example` は手元で動かす（`scripts/start.sh`）ための設定で、デプロイには使われない。
 
 ```bash
 ./ontobricks-lab/scripts/prepare_ontobricks.sh <PROFILE> ~/work/ontobricks
