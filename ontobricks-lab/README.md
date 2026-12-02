@@ -19,6 +19,7 @@
 `notebooks/` のファイルは Databricks のノートブック形式（ソース形式の SQL）です。このリポジトリをワークスペースの Git フォルダとして取り込むと、ノートブックとして開けます。サーバーレスか SQL Warehouse につないで、番号順に実行します。
 
 1. [01_create_catalog](./notebooks/01_create_catalog.sql)：カタログ・スキーマ・Volume を作る
+   - Default Storage が有効なアカウントでメタストアに保存先がない場合、SQL ではカタログを作れない。カタログだけ Catalog Explorer の「Create catalog」から Default Storage を選んで作り、ノートブックを実行し直す
 2. カタログをこのワークスペースだけに紐づける（下の節）
 3. [02_copy_bakehouse](./notebooks/02_copy_bakehouse.sql)：`samples.bakehouse` を自分のカタログにコピーする（samples は読み取り専用で、コメントをつけられないため）
 4. [03_add_comments](./notebooks/03_add_comments.sql)：テーブルとカラムにコメントをつける
